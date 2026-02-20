@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offerings | MATI Rooted Fitness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mati: {
+                            terra: '#C86B53',   /* Warm Terracotta */
+                            forest: '#2A4D3E',  /* Deep Forest Green */
+                            sand: '#F4F1EB',    /* Soft Beige Background */
+                            stone: '#DCD7C9',   /* Darker Beige for borders */
+                            charcoal: '#2C2C2C',/* Soft Black for text */
+                            leaf: '#6B8E73'     /* Light Green Accent */
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Lora"', 'serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'mag': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F4F1EB; color: #2C2C2C; font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Lora', serif; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F1EB; }
+        ::-webkit-scrollbar-thumb { background: #DCD7C9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C86B53; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Form Styling */
+        .mati-input {
+            width: 100%; padding: 1rem 0; border: none; border-bottom: 1px solid #DCD7C9;
+            background: transparent; color: #2C2C2C; transition: all 0.3s; outline: none; font-family: 'Inter';
+        }
+        .mati-input:focus { border-bottom-color: #C86B53; }
+        .mati-input::placeholder { color: #888; font-weight: 300; }
+
+        @media (min-width: 1024px) {
+            .editorial-layout { display: flex; height: 100vh; overflow: hidden; }
+            .sidebar { width: 320px; height: 100vh; overflow-y: auto; flex-shrink: 0; border-right: 1px solid #DCD7C9; }
+            .main-content { flex-grow: 1; height: 100vh; overflow-y: auto; scroll-behavior: smooth; }
+        }
+
+        /* Pricing Toggle */
+        .toggle-btn { transition: all 0.4s ease; border: 1px solid #DCD7C9; }
+        .toggle-btn.active { background-color: #2A4D3E; color: #F4F1EB; border-color: #2A4D3E; }
+        .price-val { transition: opacity 0.4s ease; }
+    </style>
+</head>
+<body class="selection:bg-mati-terra selection:text-white">
+
+    <div class="editorial-layout">
+        
+        <aside class="sidebar bg-mati-sand hidden lg:flex flex-col justify-between py-12 px-10 z-50">
+            <div>
+                <a href="index.html" class="block mb-16 text-center">
+                    <div class="w-12 h-12 rounded-full border border-mati-charcoal flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-seedling text-mati-forest"></i>
+                    </div>
+                    <h1 class="font-heading text-3xl font-medium tracking-tight text-mati-charcoal">MATI</h1>
+                    <p class="font-body text-[10px] uppercase tracking-[0.3em] text-mati-forest mt-2">Rooted Fitness</p>
+                </a>
+
+                <nav>
+                    <ul class="space-y-6 font-body text-sm font-medium tracking-wide text-mati-charcoal/70">
+                        <li><a href="index.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> The Front Cover</a></li>
+                        <li><a href="philosophy.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Our Roots</a></li>
+                        <li><a href="programs.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Movements</a></li>
+                        <li><a href="guides.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Mentors</a></li>
+                        <li><a href="schedule.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> The Rhythm</a></li>
+                        <li><a href="pricing.html" class="text-mati-terra flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-mati-terra"></span> Offerings</a></li>
+                        <li><a href="tools.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Wellness Tools</a></li>
+                        <li><a href="contact.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Sanctuaries</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-mati-stone text-center">
+                <a href="#enroll" class="block w-full py-4 bg-mati-forest text-mati-sand font-body text-xs uppercase tracking-widest hover:bg-mati-terra transition-colors mb-6">
+                    Begin Journey
+                </a>
+                <p class="font-body text-xs text-mati-charcoal/50 mb-2">Dhaka, Bangladesh</p>
+                <div class="flex justify-center gap-4 text-mati-charcoal/50">
+                    <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="lg:hidden fixed top-0 w-full bg-mati-sand/90 backdrop-blur-md border-b border-mati-stone z-50 px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="font-heading text-xl font-medium tracking-tight text-mati-charcoal flex items-center gap-2">
+                <i class="fa-solid fa-seedling text-mati-forest"></i> MATI
+            </a>
+            <a href="#enroll" class="bg-mati-forest text-mati-sand font-body text-[10px] uppercase tracking-widest px-4 py-2 rounded-full">
+                Begin
+            </a>
+        </div>
+
+        <nav class="lg:hidden fixed bottom-0 w-full bg-mati-sand border-t border-mati-stone z-50 flex justify-around items-center px-2 py-3 pb-safe">
+            <a href="index.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-house text-lg"></i><span class="text-[9px] mt-1 font-body">Home</span></a>
+            <a href="programs.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-leaf text-lg"></i><span class="text-[9px] mt-1 font-body">Move</span></a>
+            <a href="pricing.html" class="flex flex-col items-center text-mati-terra"><i class="fa-solid fa-tag text-lg"></i><span class="text-[9px] mt-1 font-body">Offerings</span></a>
+            <a href="contact.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-location-dot text-lg"></i><span class="text-[9px] mt-1 font-body">Hubs</span></a>
+            <button id="mobile-menu-trigger" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-bars text-lg"></i><span class="text-[9px] mt-1 font-body">More</span></button>
+        </nav>
+
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-mati-sand z-[60] transform translate-y-full transition-transform duration-500 flex flex-col p-8">
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-heading text-2xl font-medium">Directory</span>
+                <button id="close-mobile-menu" class="text-2xl text-mati-charcoal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ul class="space-y-6 font-heading text-xl text-mati-charcoal/80">
+                <li><a href="index.html">The Front Cover</a></li>
+                <li><a href="philosophy.html">Our Roots (About)</a></li>
+                <li><a href="programs.html">Movements (Programs)</a></li>
+                <li><a href="guides.html">Mentors (Trainers)</a></li>
+                <li><a href="schedule.html">The Rhythm (Schedule)</a></li>
+                <li><a href="pricing.html" class="text-mati-terra">Offerings (Pricing)</a></li>
+                <li><a href="tools.html">Wellness Tools</a></li>
+                <li><a href="contact.html">Sanctuaries (Locations)</a></li>
+            </ul>
+        </div>
+
+        <main class="main-content bg-[#FAF9F6] w-full pt-20 lg:pt-0 pb-20 lg:pb-0 relative">
+            
+            <section class="py-20 px-6 lg:px-20 border-b border-mati-stone bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 opacity-5 pointer-events-none">
+                    <i class="fa-solid fa-seedling text-[30rem] text-mati-forest"></i>
+                </div>
+                <div class="max-w-4xl reveal relative z-10">
+                    <p class="font-body text-xs tracking-[0.2em] uppercase text-mati-terra mb-6">Investment in Self</p>
+                    <h1 class="font-heading text-5xl md:text-7xl font-medium leading-[1.1] text-mati-forest mb-6">
+                        Our <i class="font-light text-mati-terra">offerings.</i>
+                    </h1>
+                    <p class="font-body text-lg text-mati-charcoal/70 leading-relaxed max-w-2xl">
+                        Transparent passages to wellness. No hidden admission fees. No convoluted cancellation policies. Simply choose the rhythm that suits your lifestyle.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-16 px-6 lg:px-20 bg-mati-sand border-b border-mati-stone">
+                <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10 reveal">
+                    <div class="md:w-1/2">
+                        <h2 class="font-heading text-2xl text-mati-charcoal mb-4">A vow of transparency.</h2>
+                        <p class="font-body text-sm text-mati-charcoal/70 leading-relaxed">
+                            Unlike traditional fitness centers in Dhaka, we do not charge an arbitrary "joining fee." Your investment goes entirely toward the preservation of your physical and mental space.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-[#FAF9F6] p-2 border border-mati-stone rounded-full font-body text-xs uppercase tracking-widest text-mati-charcoal/70 shadow-sm">
+                        <button onclick="switchCycle('lunar')" id="btn-lunar" class="toggle-btn active px-6 py-3 rounded-full">
+                            Lunar (Monthly)
+                        </button>
+                        <button onclick="switchCycle('solar')" id="btn-solar" class="toggle-btn px-6 py-3 rounded-full flex items-center gap-2">
+                            Solar (Annual) <span class="bg-mati-terra text-mati-sand text-[9px] px-2 py-0.5 rounded-full font-bold">Save 20%</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-3 gap-10 reveal">
+                    
+                    <div class="bg-[#FAF9F6] border border-mati-stone p-10 flex flex-col hover:border-mati-forest transition-colors">
+                        <p class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-leaf mb-4">Passage One</p>
+                        <h3 class="font-heading text-3xl text-mati-forest mb-2">The Foundation</h3>
+                        <p class="font-body text-sm text-mati-charcoal/60 h-16 mb-6">Unrestricted access to the sanctuary floor for your independent practice.</p>
+                        
+                        <div class="border-y border-mati-stone py-6 mb-8">
+                            <span class="font-heading text-xl text-mati-charcoal">৳</span>
+                            <span class="font-heading text-5xl font-medium text-mati-charcoal price-val" data-lunar="6,500" data-solar="62,400">6,500</span>
+                            <span class="font-body text-xs text-mati-charcoal/50 uppercase tracking-widest period-val ml-2">/ Lunar</span>
+                        </div>
+
+                        <ul class="space-y-4 font-body text-sm text-mati-charcoal/80 flex-grow mb-10">
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> Open sanctuary floor access</li>
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> Pristine locker & shower use</li>
+                            <li class="flex items-start gap-3 opacity-40"><span class="text-mati-stone mt-0.5">●</span> Guided movement sessions</li>
+                            <li class="flex items-start gap-3 opacity-40"><span class="text-mati-stone mt-0.5">●</span> Multi-sanctuary roaming</li>
+                        </ul>
+
+                        <a href="#enroll" class="block text-center border border-mati-charcoal text-mati-charcoal font-body text-xs uppercase tracking-widest py-4 hover:bg-mati-charcoal hover:text-mati-sand transition-colors">
+                            Select Foundation
+                        </a>
+                    </div>
+
+                    <div class="bg-mati-forest text-mati-sand p-10 flex flex-col transform lg:-translate-y-4 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-mati-terra text-mati-sand font-body text-[9px] uppercase tracking-widest px-4 py-1.5 font-bold">The Guiding Path</div>
+                        <p class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-terra mb-4">Passage Two</p>
+                        <h3 class="font-heading text-3xl mb-2">The Flow</h3>
+                        <p class="font-body text-sm text-mati-sand/70 h-16 mb-6">The holistic experience. Seamless access to all daily guided movements and classes.</p>
+                        
+                        <div class="border-y border-mati-leaf/30 py-6 mb-8">
+                            <span class="font-heading text-xl text-mati-terra">৳</span>
+                            <span class="font-heading text-5xl font-medium price-val" data-lunar="10,000" data-solar="96,000">10,000</span>
+                            <span class="font-body text-xs text-mati-sand/50 uppercase tracking-widest period-val ml-2">/ Lunar</span>
+                        </div>
+
+                        <ul class="space-y-4 font-body text-sm text-mati-sand/90 flex-grow mb-10">
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> <strong>Unlimited guided movements</strong></li>
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> Monthly clinical body assessment</li>
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> All Foundation features</li>
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> Access to Women's Sanctuary hours</li>
+                        </ul>
+
+                        <a href="#enroll" class="block text-center bg-mati-sand text-mati-forest font-body text-xs uppercase tracking-widest py-4 hover:bg-mati-terra transition-colors">
+                            Select The Flow
+                        </a>
+                    </div>
+
+                    <div class="bg-[#FAF9F6] border border-mati-stone p-10 flex flex-col hover:border-mati-forest transition-colors">
+                        <p class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-charcoal/50 mb-4">Passage Three</p>
+                        <h3 class="font-heading text-3xl text-mati-forest mb-2">The Rooted</h3>
+                        <p class="font-body text-sm text-mati-charcoal/60 h-16 mb-6">For the urban traveler. Access to all Dhaka sanctuaries and dedicated guest privileges.</p>
+                        
+                        <div class="border-y border-mati-stone py-6 mb-8">
+                            <span class="font-heading text-xl text-mati-charcoal">৳</span>
+                            <span class="font-heading text-5xl font-medium text-mati-charcoal price-val" data-lunar="14,000" data-solar="134,400">14,000</span>
+                            <span class="font-body text-xs text-mati-charcoal/50 uppercase tracking-widest period-val ml-2">/ Lunar</span>
+                        </div>
+
+                        <ul class="space-y-4 font-body text-sm text-mati-charcoal/80 flex-grow mb-10">
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> Roaming access to all branches</li>
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> 2x Guest invitations per cycle</li>
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> Complimentary Valet (Gulshan)</li>
+                            <li class="flex items-start gap-3"><span class="text-mati-terra mt-0.5">●</span> All Flow features included</li>
+                        </ul>
+
+                        <a href="#enroll" class="block text-center border border-mati-charcoal text-mati-charcoal font-body text-xs uppercase tracking-widest py-4 hover:bg-mati-charcoal hover:text-mati-sand transition-colors">
+                            Select The Rooted
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 bg-mati-sand border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto reveal">
+                    <h2 class="font-heading text-3xl text-mati-charcoal mb-12 text-center md:text-left">The Transparency Ledger.</h2>
+                    
+                    <div class="overflow-x-auto no-scrollbar border border-mati-stone bg-[#FAF9F6]">
+                        <table class="w-full text-left font-body text-sm">
+                            <thead>
+                                <tr class="border-b border-mati-stone text-[10px] uppercase tracking-[0.2em] text-mati-charcoal/50">
+                                    <th class="p-6 font-normal">Inclusions</th>
+                                    <th class="p-6 font-normal text-center border-l border-mati-stone">Foundation</th>
+                                    <th class="p-6 font-normal text-center border-l border-mati-stone text-mati-forest bg-mati-leaf/10">The Flow</th>
+                                    <th class="p-6 font-normal text-center border-l border-mati-stone">The Rooted</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-mati-charcoal/80">
+                                <tr class="border-b border-mati-stone">
+                                    <td class="p-6">H13 HEPA Air Purified Space</td>
+                                    <td class="p-6 text-center border-l border-mati-stone"><i class="fa-solid fa-leaf text-mati-leaf"></i></td>
+                                    <td class="p-6 text-center border-l border-mati-stone bg-mati-leaf/10"><i class="fa-solid fa-leaf text-mati-leaf"></i></td>
+                                    <td class="p-6 text-center border-l border-mati-stone"><i class="fa-solid fa-leaf text-mati-leaf"></i></td>
+                                </tr>
+                                <tr class="border-b border-mati-stone">
+                                    <td class="p-6">Women's Sanctuary Access</td>
+                                    <td class="p-6 text-center border-l border-mati-stone text-[10px] uppercase tracking-widest">Floor Only</td>
+                                    <td class="p-6 text-center border-l border-mati-stone bg-mati-leaf/10 text-mati-forest font-medium">Classes + Floor</td>
+                                    <td class="p-6 text-center border-l border-mati-stone text-mati-forest font-medium">Classes + Floor</td>
+                                </tr>
+                                <tr class="border-b border-mati-stone">
+                                    <td class="p-6">Clinical Body Composition Scan</td>
+                                    <td class="p-6 text-center border-l border-mati-stone text-[10px] uppercase tracking-widest text-mati-charcoal/40">Optional Add-on</td>
+                                    <td class="p-6 text-center border-l border-mati-stone bg-mati-leaf/10 text-mati-forest font-medium">1x / Lunar Cycle</td>
+                                    <td class="p-6 text-center border-l border-mati-stone text-mati-forest font-medium">Weekly</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-6">Multi-Hub Roaming (Dhaka)</td>
+                                    <td class="p-6 text-center border-l border-mati-stone text-[10px] uppercase tracking-widest text-mati-charcoal/40">Single Hub</td>
+                                    <td class="p-6 text-center border-l border-mati-stone bg-mati-leaf/10 text-[10px] uppercase tracking-widest text-mati-charcoal/40">Single Hub</td>
+                                    <td class="p-6 text-center border-l border-mati-stone"><i class="fa-solid fa-leaf text-mati-leaf"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 reveal">
+                    
+                    <div class="border-t-2 border-mati-terra pt-8">
+                        <h4 class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-terra mb-4">Household Wellness</h4>
+                        <h3 class="font-heading text-3xl text-mati-charcoal mb-4">The Generational Bond</h3>
+                        <p class="font-body text-sm text-mati-charcoal/70 leading-relaxed mb-6">
+                            Health should not be a solitary pursuit. We encourage families to grow strong together. When three or more immediate family members register for Solar (Annual) journeys, we honor the commitment by reducing the household tariff by <strong>25%</strong>.
+                        </p>
+                        <a href="#enroll" class="font-heading italic text-mati-forest hover:text-mati-terra transition-colors">Inquire about Household Rates &rarr;</a>
+                    </div>
+
+                    <div class="border-t-2 border-mati-leaf pt-8">
+                        <h4 class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-leaf mb-4">Accessible Practice</h4>
+                        <h3 class="font-heading text-3xl text-mati-charcoal mb-4">Honored Concessions</h3>
+                        <div class="space-y-6 font-body text-sm text-mati-charcoal/70 leading-relaxed mb-6">
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-graduation-cap text-mati-leaf mt-1"></i>
+                                <div>
+                                    <strong class="font-heading text-base text-mati-charcoal block mb-1">Student Cultivation</strong>
+                                    University students (under 24) receive a 15% reduction on all journeys to foster healthy habits early. Valid ID required.
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-person-cane text-mati-leaf mt-1"></i>
+                                <div>
+                                    <strong class="font-heading text-base text-mati-charcoal block mb-1">Elder Respect</strong>
+                                    Our members aged 55 and above receive a 20% reduction. Preserving mobility should not be a financial burden.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 bg-mati-forest text-mati-sand border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-16 reveal">
+                    
+                    <div class="lg:col-span-7">
+                        <span class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-leaf block mb-4">B2B Integration</span>
+                        <h2 class="font-heading text-3xl md:text-4xl text-white mb-6">The Corporate Retreat.</h2>
+                        <p class="font-body text-mati-sand/70 leading-relaxed mb-8">
+                            High-performing organizations in Gulshan and Banani understand that executive burnout is a liability. We forge partnerships with tech firms and agencies to establish corporate wellness guilds. 
+                        </p>
+                        <ul class="space-y-4 font-body text-sm text-mati-sand/90 mb-8">
+                            <li class="flex items-center gap-3"><span class="text-mati-terra">●</span> Consolidated, tax-efficient invoicing</li>
+                            <li class="flex items-center gap-3"><span class="text-mati-terra">●</span> Private lunch-hour movement modules</li>
+                            <li class="flex items-center gap-3"><span class="text-mati-terra">●</span> In-office desk-posture seminars</li>
+                        </ul>
+                        <a href="contact.html" class="inline-block border border-mati-sand text-mati-sand font-body text-xs uppercase tracking-widest px-6 py-3 hover:bg-mati-sand hover:text-mati-forest transition-colors">
+                            Establish Corporate Link
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-[#FAF9F6] text-mati-charcoal p-10 relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 opacity-10 pointer-events-none">
+                            <i class="fa-solid fa-moon text-9xl text-mati-forest"></i>
+                        </div>
+                        <h3 class="font-heading text-2xl text-mati-forest mb-4">The Pause Protocol</h3>
+                        <p class="font-body text-sm text-mati-charcoal/70 leading-relaxed mb-6">
+                            Life in Dhaka is dynamic. We created a system that respects your religious observances and business travels.
+                        </p>
+                        <div class="border-l-2 border-mati-terra pl-4 mb-4">
+                            <p class="font-body text-sm font-medium text-mati-charcoal">Solar (Annual) Patrons</p>
+                            <p class="font-body text-xs text-mati-charcoal/60 mt-1">Receive a complimentary 45-day freeze period. Perfect for the holy month of Ramadan or extended corporate deployment.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="enroll" class="py-24 px-6 lg:px-20 border-b border-mati-stone bg-[#E8E3DA]">
+                <div class="max-w-4xl mx-auto text-center reveal">
+                    <h2 class="font-heading text-3xl md:text-4xl text-mati-forest mb-4">Secure your passage.</h2>
+                    <p class="font-body text-mati-charcoal/70 mb-10">
+                        Indicate your desired offering below. Our host will reach out to finalize the logistics and gently guide you through the initiation process.
+                    </p>
+                    
+                    <form id="pricing-form" class="space-y-8 text-left max-w-xl mx-auto bg-[#FAF9F6] p-8 md:p-12 border border-mati-stone shadow-sm">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="font-heading text-sm text-mati-charcoal/70 block mb-2">Your Name</label>
+                                <input type="text" required class="mati-input" placeholder="Enter name">
+                            </div>
+                            <div>
+                                <label class="font-heading text-sm text-mati-charcoal/70 block mb-2">Phone Number</label>
+                                <input type="tel" required class="mati-input" placeholder="01X...">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-heading text-sm text-mati-charcoal/70 block mb-2">Desired Offering</label>
+                            <select required class="mati-input text-mati-charcoal/70 cursor-pointer pb-3">
+                                <option value="" disabled selected>Select a journey...</option>
+                                <option>The Foundation (Lunar)</option>
+                                <option>The Foundation (Solar)</option>
+                                <option>The Flow (Lunar)</option>
+                                <option>The Flow (Solar)</option>
+                                <option>The Rooted</option>
+                                <option>Household / Family Package</option>
+                            </select>
+                        </div>
+                        <div class="bg-mati-sand border border-mati-stone p-4 font-body text-[10px] text-mati-charcoal/60 uppercase tracking-widest flex items-center gap-4">
+                            <i class="fa-solid fa-lock text-mati-leaf text-xl"></i>
+                            <p>No digital capital is extracted here. This logs your intent. Payment is processed securely via bKash or local transfer at the sanctuary.</p>
+                        </div>
+                        <button type="submit" class="w-full bg-mati-forest text-mati-sand font-body text-sm uppercase tracking-widest py-5 hover:bg-mati-terra transition-colors rounded-none mt-4">
+                            Initiate Request
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <footer class="py-16 px-6 lg:px-20 bg-mati-sand text-center md:text-left">
+                <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-10 border-b border-mati-stone pb-12 mb-8">
+                    <div class="md:col-span-1">
+                        <h2 class="font-heading text-2xl font-medium tracking-tight text-mati-charcoal mb-4">MATI</h2>
+                        <p class="font-body text-sm text-mati-charcoal/60 leading-relaxed">
+                            Rooted in wellness.<br>Grounded in community.<br>Dhaka, Bangladesh.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Explore</h4>
+                        <ul class="space-y-3 font-body text-sm text-mati-charcoal/70">
+                            <li><a href="philosophy.html" class="hover:text-mati-terra transition-colors">Our Roots</a></li>
+                            <li><a href="programs.html" class="hover:text-mati-terra transition-colors">Movements</a></li>
+                            <li><a href="guides.html" class="hover:text-mati-terra transition-colors">Mentors</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Connect</h4>
+                        <ul class="space-y-3 font-body text-sm text-mati-charcoal/70">
+                            <li><a href="schedule.html" class="hover:text-mati-terra transition-colors">The Rhythm</a></li>
+                            <li><a href="pricing.html" class="text-mati-terra">Offerings</a></li>
+                            <li><a href="contact.html" class="hover:text-mati-terra transition-colors">Sanctuaries</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Contact</h4>
+                        <address class="not-italic font-body text-sm text-mati-charcoal/70 space-y-2">
+                            <p>hello@mati-wellness.bd</p>
+                            <p>+880 1700 000 000</p>
+                            <div class="flex justify-center md:justify-start gap-4 pt-4 text-mati-forest">
+                                <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                            </div>
+                        </address>
+                    </div>
+                </div>
+                
+                <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center font-body text-xs text-mati-charcoal/40">
+                    <p>&copy; 2026 MATI Rooted Fitness BD. All rights reserved.</p>
+                    <p class="mt-2 md:mt-0">Designed for generational wellness.</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <div id="toast" class="fixed bottom-8 right-8 bg-mati-forest text-mati-sand px-6 py-4 rounded-none shadow-mag transform translate-y-[150%] transition-transform duration-500 z-[100] flex items-center gap-4 font-body text-sm border-l-4 border-mati-leaf">
+        <i class="fa-solid fa-check"></i>
+        <span>Intent logged. We will contact you soon.</span>
+    </div>
+
+    <script>
+        // Mobile Menu Logic
+        const mobileMenuTrigger = document.getElementById('mobile-menu-trigger');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        mobileMenuTrigger.addEventListener('click', () => {
+            mobileMenuOverlay.classList.remove('translate-y-full');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenuOverlay.classList.add('translate-y-full');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // --- Cycle Toggle Engine --- //
+        let isSolar = false;
+        function switchCycle(cycle) {
+            if((cycle === 'solar' && isSolar) || (cycle === 'lunar' && !isSolar)) return;
+            
+            isSolar = cycle === 'solar';
+            
+            // Update Buttons
+            document.getElementById('btn-lunar').classList.toggle('active', !isSolar);
+            document.getElementById('btn-solar').classList.toggle('active', isSolar);
+
+            // Update Prices with Fade
+            const prices = document.querySelectorAll('.price-val');
+            const periods = document.querySelectorAll('.period-val');
+
+            prices.forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.innerText = el.getAttribute(`data-${cycle}`);
+                    el.style.opacity = '1';
+                }, 400);
+            });
+
+            periods.forEach(el => {
+                setTimeout(() => {
+                    el.innerText = isSolar ? '/ Solar' : '/ Lunar';
+                }, 400);
+            });
+        }
+
+        // Form Submit (Toast)
+        document.getElementById('pricing-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            btn.innerHTML = 'PROCESSING...';
+            
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = originalText;
+                
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-[150%]');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-[150%]');
+                }, 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

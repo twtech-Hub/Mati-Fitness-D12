@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Tools | MATI Rooted Fitness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mati: {
+                            terra: '#C86B53',   /* Warm Terracotta */
+                            forest: '#2A4D3E',  /* Deep Forest Green */
+                            sand: '#F4F1EB',    /* Soft Beige Background */
+                            stone: '#DCD7C9',   /* Darker Beige for borders */
+                            charcoal: '#2C2C2C',/* Soft Black for text */
+                            leaf: '#6B8E73'     /* Light Green Accent */
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Lora"', 'serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'mag': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F4F1EB; color: #2C2C2C; font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Lora', serif; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F1EB; }
+        ::-webkit-scrollbar-thumb { background: #DCD7C9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C86B53; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Form Styling */
+        .mati-input {
+            width: 100%; padding: 1rem 0; border: none; border-bottom: 1px solid #DCD7C9;
+            background: transparent; color: #2C2C2C; transition: all 0.3s; outline: none; font-family: 'Inter';
+        }
+        .mati-input:focus { border-bottom-color: #C86B53; }
+        .mati-input::placeholder { color: #888; font-weight: 300; }
+
+        @media (min-width: 1024px) {
+            .editorial-layout { display: flex; height: 100vh; overflow: hidden; }
+            .sidebar { width: 320px; height: 100vh; overflow-y: auto; flex-shrink: 0; border-right: 1px solid #DCD7C9; }
+            .main-content { flex-grow: 1; height: 100vh; overflow-y: auto; scroll-behavior: smooth; }
+        }
+
+        /* Tools Toggle */
+        .tool-btn { transition: all 0.4s ease; border-bottom: 1px solid transparent; }
+        .tool-btn.active { border-color: #C86B53; color: #C86B53; }
+        
+        .tool-content { display: none; opacity: 0; transform: translateY(15px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .tool-content.active { display: block; opacity: 1; transform: translateY(0); animation: gentleRise 0.5s ease forwards; }
+
+        @keyframes gentleRise {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="selection:bg-mati-terra selection:text-white">
+
+    <div class="editorial-layout">
+        
+        <aside class="sidebar bg-mati-sand hidden lg:flex flex-col justify-between py-12 px-10 z-50">
+            <div>
+                <a href="index.html" class="block mb-16 text-center">
+                    <div class="w-12 h-12 rounded-full border border-mati-charcoal flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-seedling text-mati-forest"></i>
+                    </div>
+                    <h1 class="font-heading text-3xl font-medium tracking-tight text-mati-charcoal">MATI</h1>
+                    <p class="font-body text-[10px] uppercase tracking-[0.3em] text-mati-forest mt-2">Rooted Fitness</p>
+                </a>
+
+                <nav>
+                    <ul class="space-y-6 font-body text-sm font-medium tracking-wide text-mati-charcoal/70">
+                        <li><a href="index.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> The Front Cover</a></li>
+                        <li><a href="philosophy.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Our Roots</a></li>
+                        <li><a href="programs.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Movements</a></li>
+                        <li><a href="guides.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Mentors</a></li>
+                        <li><a href="schedule.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> The Rhythm</a></li>
+                        <li><a href="pricing.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Offerings</a></li>
+                        <li><a href="tools.html" class="text-mati-terra flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-mati-terra"></span> Wellness Tools</a></li>
+                        <li><a href="contact.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Sanctuaries</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-mati-stone text-center">
+                <a href="#consultation" class="block w-full py-4 bg-mati-forest text-mati-sand font-body text-xs uppercase tracking-widest hover:bg-mati-terra transition-colors mb-6">
+                    Connect
+                </a>
+                <p class="font-body text-xs text-mati-charcoal/50 mb-2">Dhaka, Bangladesh</p>
+                <div class="flex justify-center gap-4 text-mati-charcoal/50">
+                    <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="lg:hidden fixed top-0 w-full bg-mati-sand/90 backdrop-blur-md border-b border-mati-stone z-50 px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="font-heading text-xl font-medium tracking-tight text-mati-charcoal flex items-center gap-2">
+                <i class="fa-solid fa-seedling text-mati-forest"></i> MATI
+            </a>
+            <a href="#consultation" class="bg-mati-forest text-mati-sand font-body text-[10px] uppercase tracking-widest px-4 py-2 rounded-full">
+                Connect
+            </a>
+        </div>
+
+        <nav class="lg:hidden fixed bottom-0 w-full bg-mati-sand border-t border-mati-stone z-50 flex justify-around items-center px-2 py-3 pb-safe">
+            <a href="index.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-house text-lg"></i><span class="text-[9px] mt-1 font-body">Home</span></a>
+            <a href="programs.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-leaf text-lg"></i><span class="text-[9px] mt-1 font-body">Move</span></a>
+            <a href="schedule.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-regular fa-calendar text-lg"></i><span class="text-[9px] mt-1 font-body">Rhythm</span></a>
+            <a href="tools.html" class="flex flex-col items-center text-mati-terra"><i class="fa-solid fa-scale-balanced text-lg"></i><span class="text-[9px] mt-1 font-body">Tools</span></a>
+            <button id="mobile-menu-trigger" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-bars text-lg"></i><span class="text-[9px] mt-1 font-body">More</span></button>
+        </nav>
+
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-mati-sand z-[60] transform translate-y-full transition-transform duration-500 flex flex-col p-8">
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-heading text-2xl font-medium">Directory</span>
+                <button id="close-mobile-menu" class="text-2xl text-mati-charcoal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ul class="space-y-6 font-heading text-xl text-mati-charcoal/80">
+                <li><a href="index.html">The Front Cover</a></li>
+                <li><a href="philosophy.html">Our Roots (About)</a></li>
+                <li><a href="programs.html">Movements (Programs)</a></li>
+                <li><a href="guides.html">Mentors (Trainers)</a></li>
+                <li><a href="schedule.html">The Rhythm (Schedule)</a></li>
+                <li><a href="pricing.html">Offerings (Pricing)</a></li>
+                <li><a href="tools.html" class="text-mati-terra">Wellness Tools</a></li>
+                <li><a href="contact.html">Sanctuaries (Locations)</a></li>
+            </ul>
+        </div>
+
+        <main class="main-content bg-[#FAF9F6] w-full pt-20 lg:pt-0 pb-20 lg:pb-0 relative">
+            
+            <section class="py-20 px-6 lg:px-20 border-b border-mati-stone bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] relative">
+                <div class="max-w-4xl reveal relative z-10">
+                    <p class="font-body text-xs tracking-[0.2em] uppercase text-mati-terra mb-6">Self-Knowledge</p>
+                    <h1 class="font-heading text-5xl md:text-7xl font-medium leading-[1.1] text-mati-forest mb-6">
+                        Understand your <br><i class="font-light text-mati-terra">vessel.</i>
+                    </h1>
+                    <p class="font-body text-lg text-mati-charcoal/70 leading-relaxed max-w-2xl">
+                        Calculators should inform, not intimidate. We have designed these gentle diagnostics to help you understand your baseline without judgment. Use them as a starting point, not a strict law.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-16 px-6 lg:px-20 bg-mati-sand border-b border-mati-stone">
+                <div class="max-w-4xl mx-auto text-center reveal">
+                    <h2 class="font-heading text-2xl md:text-3xl text-mati-charcoal mb-4">Numbers do not define you.</h2>
+                    <p class="font-body text-sm text-mati-charcoal/70 leading-relaxed">
+                        In modern fitness, metrics are often weaponized to create guilt. At Mati, we view metrics simply as coordinates on a map. They tell us where you are starting, so we can gently plot the course to where you wish to go.
+                    </p>
+                </div>
+            </section>
+
+            <section class="pt-12 pb-6 px-6 lg:px-20 sticky top-0 lg:top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-mati-stone">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex gap-8 overflow-x-auto no-scrollbar font-body text-xs uppercase tracking-widest text-mati-charcoal/50">
+                        <button onclick="switchTool('bmi')" id="btn-bmi" class="tool-btn active pb-1 whitespace-nowrap hover:text-mati-charcoal">Foundation Index</button>
+                        <button onclick="switchTool('cals')" id="btn-cals" class="tool-btn pb-1 whitespace-nowrap hover:text-mati-charcoal">Daily Sustenance</button>
+                        <button onclick="switchTool('water')" id="btn-water" class="tool-btn pb-1 whitespace-nowrap hover:text-mati-charcoal">Hydration Rhythm</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 px-6 lg:px-20 border-b border-mati-stone min-h-[500px]">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <div id="tool-bmi" class="tool-content active">
+                        <div class="mb-12 border-b border-mati-stone pb-6">
+                            <h3 class="font-heading text-3xl text-mati-forest mb-2">The Foundation Index</h3>
+                            <p class="font-body text-sm text-mati-charcoal/60 leading-relaxed">
+                                Traditionally known as BMI (Body Mass Index). This provides a gentle estimation of your body's structural density based on your height and weight.
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-16">
+                            <form id="calc-bmi" class="space-y-8">
+                                <div>
+                                    <label class="font-heading italic text-mati-charcoal/70 block mb-2">Your Height (Centimeters)</label>
+                                    <input type="number" id="input-bmi-h" required class="mati-input" placeholder="e.g., 165">
+                                </div>
+                                <div>
+                                    <label class="font-heading italic text-mati-charcoal/70 block mb-2">Your Mass (Kilograms)</label>
+                                    <input type="number" id="input-bmi-w" required class="mati-input" placeholder="e.g., 68">
+                                </div>
+                                <button type="submit" class="border border-mati-charcoal text-mati-charcoal font-body text-xs uppercase tracking-widest px-8 py-3 hover:bg-mati-charcoal hover:text-mati-sand transition-colors">
+                                    Calculate Index
+                                </button>
+                            </form>
+
+                            <div class="bg-mati-sand p-8 md:p-12 border border-mati-stone flex flex-col justify-center">
+                                <div id="res-bmi-idle" class="text-center text-mati-charcoal/40">
+                                    <i class="fa-solid fa-leaf text-4xl mb-4 opacity-50"></i>
+                                    <p class="font-heading italic">Waiting for your details.</p>
+                                </div>
+                                
+                                <div id="res-bmi-active" class="hidden">
+                                    <p class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-charcoal/50 mb-2 block">Computed Index</p>
+                                    <h4 id="res-bmi-val" class="font-heading text-6xl text-mati-forest mb-4">00.0</h4>
+                                    <p id="res-bmi-status" class="font-heading text-lg text-mati-terra italic mb-2">Status</p>
+                                    <p id="res-bmi-msg" class="font-body text-sm text-mati-charcoal/70 leading-relaxed border-t border-mati-stone pt-4 mt-4">
+                                        Message.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tool-cals" class="tool-content">
+                        <div class="mb-12 border-b border-mati-stone pb-6">
+                            <h3 class="font-heading text-3xl text-mati-forest mb-2">Daily Sustenance</h3>
+                            <p class="font-body text-sm text-mati-charcoal/60 leading-relaxed">
+                                We do not believe in starvation. Understand the base level of energy (calories) your body requires daily to maintain its rhythm, heal, and grow.
+                            </p>
+                        </div>
+
+                        <div class="grid lg:grid-cols-12 gap-16">
+                            <div class="lg:col-span-5">
+                                <form id="calc-cals" class="space-y-6">
+                                    <div class="grid grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="font-heading italic text-mati-charcoal/70 block mb-2">Age</label>
+                                            <input type="number" id="input-cal-a" required class="mati-input" placeholder="Years">
+                                        </div>
+                                        <div>
+                                            <label class="font-heading italic text-mati-charcoal/70 block mb-2">Gender</label>
+                                            <select id="input-cal-g" class="mati-input text-mati-charcoal/70 cursor-pointer pb-3">
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="font-heading italic text-mati-charcoal/70 block mb-2">Height</label>
+                                            <input type="number" id="input-cal-h" required class="mati-input" placeholder="cm">
+                                        </div>
+                                        <div>
+                                            <label class="font-heading italic text-mati-charcoal/70 block mb-2">Weight</label>
+                                            <input type="number" id="input-cal-w" required class="mati-input" placeholder="kg">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="font-heading italic text-mati-charcoal/70 block mb-2">Daily Rhythm</label>
+                                        <select id="input-cal-act" class="mati-input text-mati-charcoal/70 cursor-pointer pb-3">
+                                            <option value="1.2">Mostly Still (Desk bound)</option>
+                                            <option value="1.375">Gentle Movement (1-3 days)</option>
+                                            <option value="1.55">Moderate Flow (3-5 days)</option>
+                                            <option value="1.725">High Output (6+ days)</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="border border-mati-charcoal text-mati-charcoal font-body text-xs uppercase tracking-widest px-8 py-3 hover:bg-mati-charcoal hover:text-mati-sand transition-colors mt-4">
+                                        Discover Sustenance
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="lg:col-span-7 bg-mati-forest p-8 md:p-12 text-mati-sand flex flex-col justify-center">
+                                <div id="res-cal-idle" class="text-center text-mati-sand/40">
+                                    <i class="fa-solid fa-bowl-rice text-4xl mb-4 opacity-50"></i>
+                                    <p class="font-heading italic">Waiting for your details.</p>
+                                </div>
+                                
+                                <div id="res-cal-active" class="hidden">
+                                    <p class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-leaf mb-6 block border-b border-mati-leaf/30 pb-2">Your Daily Energy Needs</p>
+                                    
+                                    <div class="space-y-8">
+                                        <div class="flex justify-between items-end border-b border-mati-sand/20 pb-4">
+                                            <div>
+                                                <h4 class="font-heading text-xl mb-1 text-white">Equilibrium</h4>
+                                                <p class="font-body text-xs text-mati-sand/60">To maintain your current state.</p>
+                                            </div>
+                                            <div class="text-right">
+                                                <span id="res-cal-maint" class="font-heading text-3xl text-mati-leaf">0</span>
+                                                <span class="font-body text-[10px] uppercase text-mati-sand/50 ml-1">Kcal</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex justify-between items-end border-b border-mati-sand/20 pb-4">
+                                            <div>
+                                                <h4 class="font-heading text-xl mb-1 text-white">Gentle Reduction</h4>
+                                                <p class="font-body text-xs text-mati-sand/60">To softly shed weight safely.</p>
+                                            </div>
+                                            <div class="text-right">
+                                                <span id="res-cal-loss" class="font-heading text-3xl text-mati-terra">0</span>
+                                                <span class="font-body text-[10px] uppercase text-mati-sand/50 ml-1">Kcal</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex justify-between items-end">
+                                            <div>
+                                                <h4 class="font-heading text-xl mb-1 text-white">Nourished Growth</h4>
+                                                <p class="font-body text-xs text-mati-sand/60">To build strength and muscle.</p>
+                                            </div>
+                                            <div class="text-right">
+                                                <span id="res-cal-gain" class="font-heading text-3xl text-white">0</span>
+                                                <span class="font-body text-[10px] uppercase text-mati-sand/50 ml-1">Kcal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tool-water" class="tool-content">
+                        <div class="mb-12 border-b border-mati-stone pb-6">
+                            <h3 class="font-heading text-3xl text-mati-forest mb-2">Hydration Rhythm</h3>
+                            <p class="font-body text-sm text-mati-charcoal/60 leading-relaxed">
+                                Dhaka's climate naturally depletes your hydration reserves. Calculate the baseline water intake your body requires to keep its tissues and mind functioning optimally.
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-16">
+                            <form id="calc-water" class="space-y-8">
+                                <div>
+                                    <label class="font-heading italic text-mati-charcoal/70 block mb-2">Your Mass (Kilograms)</label>
+                                    <input type="number" id="input-wat-w" required class="mati-input" placeholder="e.g., 68">
+                                </div>
+                                <div>
+                                    <label class="font-heading italic text-mati-charcoal/70 block mb-2">Daily Physical Output (Minutes)</label>
+                                    <input type="number" id="input-wat-e" required class="mati-input" placeholder="e.g., 45">
+                                </div>
+                                <button type="submit" class="border border-mati-charcoal text-mati-charcoal font-body text-xs uppercase tracking-widest px-8 py-3 hover:bg-mati-charcoal hover:text-mati-sand transition-colors">
+                                    Calculate Flow
+                                </button>
+                            </form>
+
+                            <div class="bg-mati-sand p-8 md:p-12 border border-mati-stone flex flex-col justify-center text-center">
+                                <div id="res-wat-idle" class="text-mati-charcoal/40">
+                                    <i class="fa-solid fa-droplet text-4xl mb-4 opacity-50"></i>
+                                    <p class="font-heading italic">Waiting for your details.</p>
+                                </div>
+                                
+                                <div id="res-wat-active" class="hidden">
+                                    <p class="font-body text-[10px] tracking-[0.2em] uppercase text-[#6B8E73] mb-4 block">Daily Hydration Goal</p>
+                                    <h4 id="res-wat-liters" class="font-heading text-6xl text-mati-forest mb-2">0.0<span class="text-2xl text-mati-charcoal/40">L</span></h4>
+                                    <p class="font-heading text-lg text-mati-charcoal/70 italic mb-6">or approximately <span id="res-wat-glasses" class="font-bold text-mati-charcoal">0</span> glasses.</p>
+                                    <p class="font-body text-xs text-mati-charcoal/50 border-t border-mati-stone pt-4">Keep a vessel nearby throughout your day.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 bg-white border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 reveal">
+                    
+                    <div>
+                        <span class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-terra block mb-4">Context is Key</span>
+                        <h2 class="font-heading text-3xl md:text-4xl text-mati-charcoal mb-6">The Deshi Plate.</h2>
+                        <p class="font-body text-sm text-mati-charcoal/70 leading-relaxed mb-6">
+                            When mapping your sustenance (calories), it is vital to acknowledge the culture we live in. We do not subscribe to diets that demand you abandon "bhaat" (white rice) or traditional homemade curries.
+                        </p>
+                        <p class="font-body text-sm text-mati-charcoal/70 leading-relaxed mb-8">
+                            Instead, our mentors teach the art of portioning. We focus on ensuring your plate is half-filled with local "shobji" (vegetables), a quarter with lean protein, and a quarter with rice. You can achieve your health goals while remaining true to your roots.
+                        </p>
+                        <div class="border-l border-mati-forest pl-6 py-2">
+                            <p class="font-heading text-lg italic text-mati-forest">"Food is culture. To abandon it entirely in the pursuit of fitness is to lose a piece of your joy."</p>
+                        </div>
+                    </div>
+
+                    <div class="img-wrap h-full min-h-[400px] border border-mati-stone p-2">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800" class="w-full h-full object-cover img-zoom grayscale opacity-80 hover:grayscale-0 transition-all duration-700">
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="consultation" class="py-24 px-6 lg:px-20 bg-[#E8E3DA] border-b border-mati-stone">
+                <div class="max-w-3xl mx-auto text-center reveal">
+                    <h2 class="font-heading text-3xl md:text-4xl text-mati-forest mb-4">Discuss your data.</h2>
+                    <p class="font-body text-mati-charcoal/70 mb-10">
+                        Numbers require interpretation. Submit your details below, and one of our clinical mentors will reach out to discuss your baseline and how we can gently guide you forward.
+                    </p>
+                    
+                    <form id="consult-form" class="space-y-6 text-left max-w-xl mx-auto bg-[#FAF9F6] p-8 md:p-12 border border-mati-stone">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <input type="text" required class="mati-input" placeholder="Your Name">
+                            <input type="tel" required class="mati-input" placeholder="Phone Number (01X...)">
+                        </div>
+                        <select required class="mati-input text-mati-charcoal/70 cursor-pointer">
+                            <option value="" disabled selected>What are you looking to improve?</option>
+                            <option>My structural foundation (Posture/Strength)</option>
+                            <option>My daily sustenance (Weight loss/Diet)</option>
+                            <option>My joint mobility (Senior care/Rehab)</option>
+                            <option>My mental clarity (Stress/Yoga)</option>
+                        </select>
+                        <p class="font-body text-[10px] text-mati-charcoal/50 mt-4">By submitting, you agree to let our team securely review your request to provide the best guidance.</p>
+                        <button type="submit" class="w-full bg-mati-forest text-mati-sand font-body text-sm uppercase tracking-widest py-5 hover:bg-mati-terra transition-colors rounded-none mt-2">
+                            Request Consultation
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <footer class="py-16 px-6 lg:px-20 bg-mati-sand text-center md:text-left">
+                <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-10 border-b border-mati-stone pb-12 mb-8">
+                    <div class="md:col-span-1">
+                        <h2 class="font-heading text-2xl font-medium tracking-tight text-mati-charcoal mb-4">MATI</h2>
+                        <p class="font-body text-sm text-mati-charcoal/60 leading-relaxed">
+                            Rooted in wellness.<br>Grounded in community.<br>Dhaka, Bangladesh.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Explore</h4>
+                        <ul class="space-y-3 font-body text-sm text-mati-charcoal/70">
+                            <li><a href="philosophy.html" class="hover:text-mati-terra transition-colors">Our Roots</a></li>
+                            <li><a href="programs.html" class="hover:text-mati-terra transition-colors">Movements</a></li>
+                            <li><a href="guides.html" class="hover:text-mati-terra transition-colors">Mentors</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Connect</h4>
+                        <ul class="space-y-3 font-body text-sm text-mati-charcoal/70">
+                            <li><a href="schedule.html" class="hover:text-mati-terra transition-colors">The Rhythm</a></li>
+                            <li><a href="pricing.html" class="hover:text-mati-terra transition-colors">Offerings</a></li>
+                            <li><a href="contact.html" class="hover:text-mati-terra transition-colors">Sanctuaries</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Contact</h4>
+                        <address class="not-italic font-body text-sm text-mati-charcoal/70 space-y-2">
+                            <p>hello@mati-wellness.bd</p>
+                            <p>+880 1700 000 000</p>
+                            <div class="flex justify-center md:justify-start gap-4 pt-4 text-mati-forest">
+                                <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                            </div>
+                        </address>
+                    </div>
+                </div>
+                
+                <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center font-body text-xs text-mati-charcoal/40">
+                    <p>&copy; 2026 MATI Rooted Fitness BD. All rights reserved.</p>
+                    <p class="mt-2 md:mt-0">Designed for generational wellness.</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <div id="toast" class="fixed bottom-8 right-8 bg-mati-forest text-mati-sand px-6 py-4 rounded-none shadow-mag transform translate-y-[150%] transition-transform duration-500 z-[100] flex items-center gap-4 font-body text-sm border-l-4 border-mati-leaf">
+        <i class="fa-solid fa-check"></i>
+        <span>Request logged. A mentor will contact you.</span>
+    </div>
+
+    <script>
+        // Mobile Menu Logic
+        const mobileMenuTrigger = document.getElementById('mobile-menu-trigger');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        mobileMenuTrigger.addEventListener('click', () => {
+            mobileMenuOverlay.classList.remove('translate-y-full');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenuOverlay.classList.add('translate-y-full');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // --- HEALTH TOOLS LOGIC --- //
+
+        function switchTool(id) {
+            document.querySelectorAll('.tool-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tool-btn').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('text-mati-charcoal/50');
+            });
+            
+            document.getElementById(`tool-${id}`).classList.add('active');
+            document.getElementById(`btn-${id}`).classList.add('active');
+            document.getElementById(`btn-${id}`).classList.remove('text-mati-charcoal/50');
+        }
+
+        // 1. BMI (Foundation Index)
+        document.getElementById('calc-bmi').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const h = parseFloat(document.getElementById('input-bmi-h').value) / 100;
+            const w = parseFloat(document.getElementById('input-bmi-w').value);
+            
+            if(h > 0 && w > 0) {
+                const bmi = (w / (h * h)).toFixed(1);
+                
+                document.getElementById('res-bmi-idle').style.display = 'none';
+                document.getElementById('res-bmi-active').classList.remove('hidden');
+                document.getElementById('res-bmi-val').innerText = bmi;
+                
+                const statusEl = document.getElementById('res-bmi-status');
+                const msgEl = document.getElementById('res-bmi-msg');
+                
+                if(bmi < 18.5) {
+                    statusEl.innerText = "Nourishment Needed";
+                    statusEl.className = "font-heading text-lg text-mati-terra italic mb-2";
+                    msgEl.innerText = "Your foundation requires a bit more sustenance. We recommend gentle strength training paired with a nourishing diet to build your reserves.";
+                } else if (bmi < 24.9) {
+                    statusEl.innerText = "Balanced Rhythm";
+                    statusEl.className = "font-heading text-lg text-mati-forest italic mb-2";
+                    msgEl.innerText = "Your structural density is in a wonderful state of equilibrium. Continue to move joyfully and eat intuitively.";
+                } else if (bmi < 29.9) {
+                    statusEl.innerText = "Gentle Adjustment Recommended";
+                    statusEl.className = "font-heading text-lg text-[#C86B53] italic mb-2"; // terra
+                    msgEl.innerText = "You might benefit from incorporating slightly more movement into your routine. Flow Yoga or light aerobic walks are a perfect starting point.";
+                } else {
+                    statusEl.innerText = "Supportive Care Suggested";
+                    statusEl.className = "font-heading text-lg text-mati-charcoal italic mb-2";
+                    msgEl.innerText = "We highly recommend speaking with one of our clinical mentors. We offer safe, low-impact movements designed to ease joint pressure and gently restore your health.";
+                }
+            }
+        });
+
+        // 2. TDEE (Daily Sustenance)
+        document.getElementById('calc-cals').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const g = document.getElementById('input-cal-g').value;
+            const a = parseInt(document.getElementById('input-cal-a').value);
+            const h = parseFloat(document.getElementById('input-cal-h').value);
+            const w = parseFloat(document.getElementById('input-cal-w').value);
+            const act = parseFloat(document.getElementById('input-cal-act').value);
+
+            let bmr = (10 * w) + (6.25 * h) - (5 * a);
+            bmr = (g === 'male') ? bmr + 5 : bmr - 161;
+            
+            const tdee = Math.round(bmr * act);
+            
+            document.getElementById('res-cal-maint').innerText = tdee;
+            document.getElementById('res-cal-loss').innerText = tdee - 500;
+            document.getElementById('res-cal-gain').innerText = tdee + 300;
+            
+            document.getElementById('res-cal-idle').style.display = 'none';
+            document.getElementById('res-cal-active').classList.remove('hidden');
+        });
+
+        // 3. Hydration Rhythm
+        document.getElementById('calc-water').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const w = parseFloat(document.getElementById('input-wat-w').value);
+            const exerciseMins = parseInt(document.getElementById('input-wat-e').value);
+
+            // Simple formula
+            let liters = (w * 0.033) + ((exerciseMins / 30) * 0.35);
+            liters = liters.toFixed(1);
+            const glasses = Math.round(liters / 0.25);
+
+            document.getElementById('res-wat-idle').style.display = 'none';
+            document.getElementById('res-wat-active').classList.remove('hidden');
+            
+            document.getElementById('res-wat-liters').innerHTML = `${liters}<span class="text-2xl text-mati-charcoal/40 ml-1">L</span>`;
+            document.getElementById('res-wat-glasses').innerText = glasses;
+        });
+
+        // Form Submission (Toast)
+        document.getElementById('consult-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            btn.innerHTML = 'PROCESSING...';
+            
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = originalText;
+                
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-[150%]');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-[150%]');
+                }, 4000);
+            }, 1500);
+        });
+
+    </script>
+</body>
+</html>

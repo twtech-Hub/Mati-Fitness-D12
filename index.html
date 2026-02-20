@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATI | Rooted Fitness & Wellness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mati: {
+                            terra: '#C86B53',   /* Warm Terracotta */
+                            forest: '#2A4D3E',  /* Deep Forest Green */
+                            sand: '#F4F1EB',    /* Soft Beige Background */
+                            stone: '#DCD7C9',   /* Darker Beige for borders */
+                            charcoal: '#2C2C2C',/* Soft Black for text */
+                            leaf: '#6B8E73'     /* Light Green Accent */
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Lora"', 'serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'mag': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F4F1EB; color: #2C2C2C; font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Lora', serif; }
+        
+        /* Editorial Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F1EB; }
+        ::-webkit-scrollbar-thumb { background: #DCD7C9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C86B53; }
+
+        /* Smooth Reveal */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Magazine Style Image Hover */
+        .img-wrap { overflow: hidden; position: relative; }
+        .img-zoom { transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .group:hover .img-zoom { transform: scale(1.05); }
+
+        /* Form Styling */
+        .mati-input {
+            width: 100%; padding: 1rem 0; border: none; border-bottom: 1px solid #DCD7C9;
+            background: transparent; color: #2C2C2C; transition: all 0.3s; outline: none; font-family: 'Inter';
+        }
+        .mati-input:focus { border-bottom-color: #C86B53; }
+        .mati-input::placeholder { color: #888; font-weight: 300; }
+
+        /* Desktop Layout */
+        @media (min-width: 1024px) {
+            .editorial-layout { display: flex; height: 100vh; overflow: hidden; }
+            .sidebar { width: 320px; height: 100vh; overflow-y: auto; flex-shrink: 0; border-right: 1px solid #DCD7C9; }
+            .main-content { flex-grow: 1; height: 100vh; overflow-y: auto; scroll-behavior: smooth; }
+        }
+
+        /* Mood Board Buttons */
+        .mood-btn { transition: all 0.3s; }
+        .mood-btn.active { background-color: #2A4D3E; color: #F4F1EB; }
+        
+        .mood-content { display: none; opacity: 0; transition: opacity 0.5s ease; }
+        .mood-content.active { display: block; opacity: 1; animation: softFade 0.5s ease forwards; }
+        @keyframes softFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="selection:bg-mati-terra selection:text-white">
+
+    <div class="editorial-layout">
+        
+        <aside class="sidebar bg-mati-sand hidden lg:flex flex-col justify-between py-12 px-10 z-50">
+            <div>
+                <a href="index.html" class="block mb-16 text-center">
+                    <div class="w-12 h-12 rounded-full border border-mati-charcoal flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-seedling text-mati-forest"></i>
+                    </div>
+                    <h1 class="font-heading text-3xl font-medium tracking-tight text-mati-charcoal">MATI</h1>
+                    <p class="font-body text-[10px] uppercase tracking-[0.3em] text-mati-forest mt-2">Rooted Fitness</p>
+                </a>
+
+                <nav>
+                    <ul class="space-y-6 font-body text-sm font-medium tracking-wide text-mati-charcoal/70">
+                        <li><a href="index.html" class="text-mati-terra flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-mati-terra"></span> The Front Cover</a></li>
+                        <li><a href="philosophy.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Our Roots</a></li>
+                        <li><a href="programs.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Movements</a></li>
+                        <li><a href="guides.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Mentors</a></li>
+                        <li><a href="schedule.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> The Rhythm</a></li>
+                        <li><a href="pricing.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Offerings</a></li>
+                        <li><a href="tools.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Wellness Tools</a></li>
+                        <li><a href="contact.html" class="hover:text-mati-charcoal transition-colors flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-transparent"></span> Sanctuaries</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-mati-stone text-center">
+                <a href="#invitation" class="block w-full py-4 bg-mati-forest text-mati-sand font-body text-xs uppercase tracking-widest hover:bg-mati-terra transition-colors mb-6">
+                    Request a Visit
+                </a>
+                <p class="font-body text-xs text-mati-charcoal/50 mb-2">Dhaka, Bangladesh</p>
+                <div class="flex justify-center gap-4 text-mati-charcoal/50">
+                    <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="lg:hidden fixed top-0 w-full bg-mati-sand/90 backdrop-blur-md border-b border-mati-stone z-50 px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="font-heading text-xl font-medium tracking-tight text-mati-charcoal flex items-center gap-2">
+                <i class="fa-solid fa-seedling text-mati-forest"></i> MATI
+            </a>
+            <a href="#invitation" class="bg-mati-forest text-mati-sand font-body text-[10px] uppercase tracking-widest px-4 py-2 rounded-full">
+                Visit Us
+            </a>
+        </div>
+
+        <nav class="lg:hidden fixed bottom-0 w-full bg-mati-sand border-t border-mati-stone z-50 flex justify-around items-center px-2 py-3 pb-safe">
+            <a href="index.html" class="flex flex-col items-center text-mati-terra"><i class="fa-solid fa-house text-lg"></i><span class="text-[9px] mt-1 font-body">Home</span></a>
+            <a href="programs.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-leaf text-lg"></i><span class="text-[9px] mt-1 font-body">Move</span></a>
+            <a href="schedule.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-regular fa-calendar text-lg"></i><span class="text-[9px] mt-1 font-body">Rhythm</span></a>
+            <a href="contact.html" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-location-dot text-lg"></i><span class="text-[9px] mt-1 font-body">Hubs</span></a>
+            <button id="mobile-menu-trigger" class="flex flex-col items-center text-mati-charcoal/50 hover:text-mati-charcoal"><i class="fa-solid fa-bars text-lg"></i><span class="text-[9px] mt-1 font-body">More</span></button>
+        </nav>
+
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-mati-sand z-[60] transform translate-y-full transition-transform duration-500 flex flex-col p-8">
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-heading text-2xl font-medium">Directory</span>
+                <button id="close-mobile-menu" class="text-2xl text-mati-charcoal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ul class="space-y-6 font-heading text-xl text-mati-charcoal/80">
+                <li><a href="index.html" class="text-mati-terra">The Front Cover</a></li>
+                <li><a href="philosophy.html">Our Roots (About)</a></li>
+                <li><a href="programs.html">Movements (Programs)</a></li>
+                <li><a href="guides.html">Mentors (Trainers)</a></li>
+                <li><a href="schedule.html">The Rhythm (Schedule)</a></li>
+                <li><a href="pricing.html">Offerings (Pricing)</a></li>
+                <li><a href="tools.html">Wellness Tools</a></li>
+                <li><a href="contact.html">Sanctuaries (Locations)</a></li>
+            </ul>
+        </div>
+
+        <main class="main-content bg-[#FAF9F6] w-full pt-20 lg:pt-0 pb-20 lg:pb-0">
+            
+            <section class="min-h-screen flex flex-col justify-center px-6 lg:px-20 py-12 relative border-b border-mati-stone">
+                <div class="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <path fill="#2A4D3E" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.3,-46.3C90.8,-33.5,96.8,-18,97.3,-2.3C97.8,13.4,92.8,29.3,83.5,42.5C74.2,55.7,60.6,66.2,46,73.1C31.4,80,15.7,83.3,0.3,82.8C-15.1,82.3,-30.2,77.9,-43.8,70.3C-57.4,62.7,-69.5,51.9,-78.2,38.6C-86.9,25.3,-92.2,9.5,-90.4,-5.5C-88.6,-20.5,-79.7,-34.7,-68.8,-46.2C-57.9,-57.7,-45,-66.5,-31.4,-72.7C-17.8,-78.9,-3.5,-82.5,10.6,-80C24.7,-77.5,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+                    </svg>
+                </div>
+
+                <div class="max-w-4xl reveal relative z-10">
+                    <p class="font-body text-xs tracking-[0.2em] uppercase text-mati-terra mb-6">Welcome to Dhaka's Organic Wellness Space</p>
+                    <h1 class="font-heading text-5xl md:text-7xl lg:text-[5.5rem] font-medium leading-[1.1] text-mati-forest mb-8">
+                        Return to <br><i class="font-light text-mati-terra">natural</i> movement.
+                    </h1>
+                    <p class="font-body text-lg text-mati-charcoal/70 leading-relaxed max-w-2xl mb-12">
+                        We stripped away the neon lights, the loud music, and the heavy machinery. Mati is a sanctuary designed for every generation to breathe, stretch, and grow strong together.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-6">
+                        <a href="#invitation" class="bg-mati-charcoal text-mati-sand font-body text-sm px-8 py-4 hover:bg-mati-terra transition-colors rounded-none">
+                            Begin Your Journey
+                        </a>
+                        <a href="philosophy.html" class="group flex items-center gap-3 font-heading text-mati-forest italic hover:text-mati-terra transition-colors">
+                            Read our philosophy 
+                            <span class="w-8 h-[1px] bg-mati-forest group-hover:bg-mati-terra group-hover:w-12 transition-all duration-300"></span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 border-b border-mati-stone">
+                <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-16 items-center reveal">
+                    <div class="md:col-span-5 img-wrap h-[500px]">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800" alt="Yoga practice" class="w-full h-full object-cover img-zoom">
+                    </div>
+                    <div class="md:col-span-7">
+                        <h2 class="font-heading text-3xl md:text-4xl text-mati-forest mb-6">A gym that doesn't feel like a gym.</h2>
+                        <div class="font-body text-mati-charcoal/70 leading-relaxed space-y-6">
+                            <p>Most fitness centers in Bangladesh are built for bodybuilders. They are intimidating, crowded, and loud. We built Mati for the rest of us.</p>
+                            <p>Whether you are a university student managing study stress, a corporate executive sitting in Gulshan traffic for hours, or a senior citizen looking to play with your grandchildren without back pain—our approach to fitness is gentle, clinical, and effective.</p>
+                        </div>
+                        <ul class="mt-10 space-y-4 font-heading text-lg text-mati-forest">
+                            <li class="flex items-center gap-4"><i class="fa-solid fa-leaf text-mati-leaf text-sm"></i> Generational Inclusivity</li>
+                            <li class="flex items-center gap-4"><i class="fa-solid fa-leaf text-mati-leaf text-sm"></i> Culturally Respectful Environment</li>
+                            <li class="flex items-center gap-4"><i class="fa-solid fa-leaf text-mati-leaf text-sm"></i> Focus on Posture & Longevity</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 bg-white border-b border-mati-stone">
+                <div class="max-w-4xl mx-auto text-center reveal">
+                    <span class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-terra block mb-4">Personalized Guidance</span>
+                    <h2 class="font-heading text-3xl md:text-4xl text-mati-charcoal mb-12">How are you feeling today?</h2>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-16 font-body text-sm">
+                        <button onclick="selectMood('stress')" id="btn-stress" class="mood-btn active border border-mati-stone px-6 py-3 rounded-full hover:border-mati-forest">I'm Stressed & Stiff</button>
+                        <button onclick="selectMood('weak')" id="btn-weak" class="mood-btn border border-mati-stone px-6 py-3 rounded-full hover:border-mati-forest">I Feel Weak & Tired</button>
+                        <button onclick="selectMood('older')" id="btn-older" class="mood-btn border border-mati-stone px-6 py-3 rounded-full hover:border-mati-forest">My Joints Ache</button>
+                    </div>
+
+                    <div class="text-left bg-mati-sand p-8 md:p-12 border-l-4 border-mati-terra">
+                        
+                        <div id="mood-stress" class="mood-content active">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-mati-forest/10 flex items-center justify-center text-mati-forest"><i class="fa-solid fa-wind"></i></div>
+                                <h3 class="font-heading text-2xl text-mati-forest">The Corporate Decompression</h3>
+                            </div>
+                            <p class="font-body text-mati-charcoal/70 leading-relaxed mb-6">
+                                Sitting at a desk in Banani all day locks your hip flexors and rounds your shoulders. You don't need heavy lifting right now; you need to unwind. We recommend starting with our <strong>Restorative Yoga</strong> or <strong>Posture Pilates</strong> classes to open up your chest and calm your nervous system.
+                            </p>
+                            <a href="programs.html" class="font-heading text-sm text-mati-terra hover:underline italic">Explore Mind & Body Programs &rarr;</a>
+                        </div>
+
+                        <div id="mood-weak" class="mood-content">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-mati-terra/10 flex items-center justify-center text-mati-terra"><i class="fa-solid fa-seedling"></i></div>
+                                <h3 class="font-heading text-2xl text-mati-forest">The Foundation Protocol</h3>
+                            </div>
+                            <p class="font-body text-mati-charcoal/70 leading-relaxed mb-6">
+                                Energy breeds energy. If you're feeling sluggish, your body needs a metabolic jumpstart. We recommend our <strong>Strength Fundamentals</strong>. Our mentors will teach you how to move weights safely, building a physical foundation that naturally increases your daily energy levels.
+                            </p>
+                            <a href="programs.html" class="font-heading text-sm text-mati-terra hover:underline italic">Explore Strength Programs &rarr;</a>
+                        </div>
+
+                        <div id="mood-older" class="mood-content">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#6B8E73]/20 flex items-center justify-center text-[#6B8E73]"><i class="fa-solid fa-person-walking"></i></div>
+                                <h3 class="font-heading text-2xl text-mati-forest">The Longevity Path</h3>
+                            </div>
+                            <p class="font-body text-mati-charcoal/70 leading-relaxed mb-6">
+                                Aging gracefully is about maintaining independence and mobility. Our <strong>Senior Wellness</strong> program is conducted by clinical physiotherapists. We use very light resistance and gentle stretching to lubricate joints and improve balance safely.
+                            </p>
+                            <a href="programs.html" class="font-heading text-sm text-mati-terra hover:underline italic">Explore Senior Programs &rarr;</a>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto reveal">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                        <div>
+                            <span class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-terra block mb-4">Our Curriculum</span>
+                            <h2 class="font-heading text-3xl md:text-4xl text-mati-forest">Movement Pillars</h2>
+                        </div>
+                        <a href="programs.html" class="font-body text-xs uppercase tracking-widest text-mati-charcoal hover:text-mati-terra transition-colors mt-4 md:mt-0 border-b border-mati-charcoal pb-1">View Full Schedule</a>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-10">
+                        <div class="group cursor-pointer">
+                            <div class="img-wrap h-80 mb-6">
+                                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600" class="w-full h-full object-cover img-zoom">
+                            </div>
+                            <h3 class="font-heading text-xl text-mati-forest mb-2">Breath & Flow</h3>
+                            <p class="font-body text-sm text-mati-charcoal/60 mb-4 h-12">Yoga and Pilates designed to align the spine and quiet the mind.</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <div class="img-wrap h-80 mb-6">
+                                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600" class="w-full h-full object-cover img-zoom">
+                            </div>
+                            <h3 class="font-heading text-xl text-mati-forest mb-2">Earth & Iron</h3>
+                            <p class="font-body text-sm text-mati-charcoal/60 mb-4 h-12">Safe, functional strength training focusing on technique over heavy loads.</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <div class="img-wrap h-80 mb-6">
+                                <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600" class="w-full h-full object-cover img-zoom">
+                            </div>
+                            <h3 class="font-heading text-xl text-mati-forest mb-2">Heart & Rhythm</h3>
+                            <p class="font-body text-sm text-mati-charcoal/60 mb-4 h-12">Low-impact cardiovascular movement to improve stamina without joint strain.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 bg-mati-forest text-mati-sand border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-20 items-center reveal">
+                    
+                    <div>
+                        <span class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-terra block mb-4">Designed for Dhaka</span>
+                        <h2 class="font-heading text-3xl md:text-4xl mb-8 leading-tight">Respecting our rhythm and culture.</h2>
+                        
+                        <div class="space-y-8 font-body text-sm text-mati-sand/80">
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-person-praying text-mati-terra text-xl mt-1"></i>
+                                <div>
+                                    <strong class="text-white block text-base font-heading mb-1">Namaz Rooms (Prayer Spaces)</strong>
+                                    We provide clean, quiet prayer spaces with wudu facilities in all our hubs, ensuring you never have to rush a workout to make your prayers.
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-venus text-mati-terra text-xl mt-1"></i>
+                                <div>
+                                    <strong class="text-white block text-base font-heading mb-1">Ladies-Only Hours</strong>
+                                    We offer strictly segregated operational hours managed exclusively by female staff, providing a completely private and comfortable environment.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-mati-sand text-mati-charcoal p-10 md:p-12 shadow-xl">
+                        <i class="fa-solid fa-bowl-rice text-3xl text-mati-leaf mb-6"></i>
+                        <h3 class="font-heading text-2xl text-mati-forest mb-4">The Deshi Diet Approach</h3>
+                        <p class="font-body text-sm leading-relaxed mb-6">
+                            A common myth is that fitness requires giving up white rice (Bhaat) and traditional meals. We believe in sustainable health. Our nutritionists guide you on portion control—balancing rice with proteins (Maach/Mangsho) and vegetables (Shobji)—so you can achieve your goals while eating the food you grew up with.
+                        </p>
+                        <a href="tools.html" class="font-body text-xs font-semibold uppercase tracking-widest text-mati-terra hover:text-mati-forest transition-colors">
+                            Try our Nutrition Calculator &rarr;
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="py-24 px-6 lg:px-20 bg-white border-b border-mati-stone">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-16 reveal">
+                    
+                    <div class="lg:col-span-7">
+                        <span class="font-body text-[10px] tracking-[0.2em] uppercase text-mati-terra block mb-4">Community Voices</span>
+                        <h2 class="font-heading text-3xl md:text-4xl text-mati-charcoal mb-12">Notes from our members.</h2>
+                        
+                        <div class="space-y-10">
+                            <div class="border-l-2 border-mati-stone pl-6">
+                                <p class="font-heading text-lg italic text-mati-charcoal/80 mb-4">"I never felt comfortable in traditional gyms. Mati feels more like a wellness retreat. The Senior Mobility class has completely relieved my lower back pain."</p>
+                                <p class="font-body text-xs uppercase tracking-widest text-mati-terra">Ruksana B., 58 — Dhanmondi Hub</p>
+                            </div>
+                            <div class="border-l-2 border-mati-stone pl-6">
+                                <p class="font-heading text-lg italic text-mati-charcoal/80 mb-4">"The 45-minute lunch hour pilates class is a lifesaver. It completely resets my mind before I have to head back to the office in Gulshan."</p>
+                                <p class="font-body text-xs uppercase tracking-widest text-mati-forest">Tariq A., 34 — Gulshan Hub</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-mati-sand p-8 md:p-10 flex flex-col justify-center">
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="font-heading text-xl text-mati-forest">Live Hub Capacity</h3>
+                            <span class="flex items-center gap-2 font-body text-[10px] uppercase tracking-widest text-mati-leaf">
+                                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Live
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-6 font-body text-sm text-mati-charcoal">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span>Gulshan Sanctuary</span>
+                                    <span class="font-medium" id="cap-gulshan-text">Quiet</span>
+                                </div>
+                                <div class="w-full bg-mati-stone h-1"><div id="cap-gulshan" class="h-full bg-mati-leaf transition-all duration-1000" style="width: 30%"></div></div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span>Dhanmondi Sanctuary</span>
+                                    <span class="font-medium text-mati-terra" id="cap-dhanmondi-text">Busy</span>
+                                </div>
+                                <div class="w-full bg-mati-stone h-1"><div id="cap-dhanmondi" class="h-full bg-mati-terra transition-all duration-1000" style="width: 85%"></div></div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span>Banani Sanctuary</span>
+                                    <span class="font-medium" id="cap-banani-text">Moderate</span>
+                                </div>
+                                <div class="w-full bg-mati-stone h-1"><div id="cap-banani" class="h-full bg-[#E5B25D] transition-all duration-1000" style="width: 55%"></div></div>
+                            </div>
+                        </div>
+                        <p class="font-body text-[10px] text-mati-charcoal/50 mt-6 text-center">We cap facility entry to ensure an uncrowded, peaceful environment.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="invitation" class="py-24 px-6 lg:px-20 bg-[#E8E3DA] border-b border-mati-stone">
+                <div class="max-w-3xl mx-auto text-center reveal">
+                    <i class="fa-solid fa-envelope-open-text text-3xl text-mati-terra mb-6"></i>
+                    <h2 class="font-heading text-3xl md:text-4xl text-mati-forest mb-4">An Invitation to Visit</h2>
+                    <p class="font-body text-mati-charcoal/70 mb-10">
+                        Experience the peace of our sanctuaries yourself. Submit your details to receive a complimentary 1-Day Guest Pass, valid at any of our Dhaka locations.
+                    </p>
+                    
+                    <form id="invite-form" class="space-y-6 text-left max-w-xl mx-auto">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <input type="text" required class="mati-input" placeholder="Your Name">
+                            <input type="tel" required class="mati-input" placeholder="Phone Number (01X...)">
+                        </div>
+                        <select required class="mati-input text-mati-charcoal/70 cursor-pointer">
+                            <option value="" disabled selected>Select Preferred Sanctuary</option>
+                            <option>Gulshan Hub</option>
+                            <option>Dhanmondi Hub</option>
+                            <option>Banani Hub</option>
+                        </select>
+                        <button type="submit" class="w-full bg-mati-forest text-mati-sand font-body text-sm uppercase tracking-widest py-5 mt-4 hover:bg-mati-terra transition-colors rounded-none">
+                            Request Guest Pass
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <footer class="py-16 px-6 lg:px-20 bg-mati-sand text-center md:text-left">
+                <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-10 border-b border-mati-stone pb-12 mb-8">
+                    <div class="md:col-span-1">
+                        <h2 class="font-heading text-2xl font-medium tracking-tight text-mati-charcoal mb-4">MATI</h2>
+                        <p class="font-body text-sm text-mati-charcoal/60 leading-relaxed">
+                            Rooted in wellness.<br>Grounded in community.<br>Dhaka, Bangladesh.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Explore</h4>
+                        <ul class="space-y-3 font-body text-sm text-mati-charcoal/70">
+                            <li><a href="philosophy.html" class="hover:text-mati-terra transition-colors">Our Roots</a></li>
+                            <li><a href="programs.html" class="hover:text-mati-terra transition-colors">Movements</a></li>
+                            <li><a href="guides.html" class="hover:text-mati-terra transition-colors">Mentors</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Connect</h4>
+                        <ul class="space-y-3 font-body text-sm text-mati-charcoal/70">
+                            <li><a href="schedule.html" class="hover:text-mati-terra transition-colors">The Rhythm</a></li>
+                            <li><a href="pricing.html" class="hover:text-mati-terra transition-colors">Offerings</a></li>
+                            <li><a href="contact.html" class="hover:text-mati-terra transition-colors">Sanctuaries</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-body text-[10px] uppercase tracking-[0.2em] text-mati-terra mb-6">Contact</h4>
+                        <address class="not-italic font-body text-sm text-mati-charcoal/70 space-y-2">
+                            <p>hello@mati-wellness.bd</p>
+                            <p>+880 1700 000 000</p>
+                            <div class="flex justify-center md:justify-start gap-4 pt-4 text-mati-forest">
+                                <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="hover:text-mati-terra transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                            </div>
+                        </address>
+                    </div>
+                </div>
+                
+                <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center font-body text-xs text-mati-charcoal/40">
+                    <p>&copy; 2026 MATI Rooted Fitness BD. All rights reserved.</p>
+                    <p class="mt-2 md:mt-0">Designed for generational wellness.</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <div id="toast" class="fixed bottom-8 right-8 bg-mati-forest text-mati-sand px-6 py-4 rounded-none shadow-mag transform translate-y-[150%] transition-transform duration-500 z-[100] flex items-center gap-4 font-body text-sm border-l-4 border-mati-leaf">
+        <i class="fa-solid fa-check"></i>
+        <span>Invitation requested. We will contact you.</span>
+    </div>
+
+    <script>
+        // 1. Mobile Menu Logic
+        const mobileMenuTrigger = document.getElementById('mobile-menu-trigger');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        mobileMenuTrigger.addEventListener('click', () => {
+            mobileMenuOverlay.classList.remove('translate-y-full');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenuOverlay.classList.add('translate-y-full');
+            document.body.style.overflow = 'auto';
+        });
+
+        // 2. Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // 3. Interactive Mood Board Logic
+        function selectMood(mood) {
+            // Buttons
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`btn-${mood}`).classList.add('active');
+
+            // Content
+            document.querySelectorAll('.mood-content').forEach(content => {
+                content.classList.remove('active');
+                // trigger reflow to restart animation
+                void content.offsetWidth;
+            });
+            document.getElementById(`mood-${mood}`).classList.add('active');
+        }
+
+        // 4. Live Capacity Simulator
+        setInterval(() => {
+            const hubs = ['gulshan', 'dhanmondi', 'banani'];
+            const hub = hubs[Math.floor(Math.random() * hubs.length)];
+            const bar = document.getElementById(`cap-${hub}`);
+            const text = document.getElementById(`cap-${hub}-text`);
+            
+            let currentWidth = parseInt(bar.style.width);
+            let fluctuation = Math.floor(Math.random() * 15) - 7; // -7 to +7
+            let newWidth = currentWidth + fluctuation;
+            
+            if(newWidth > 95) newWidth = 95;
+            if(newWidth < 10) newWidth = 10;
+            
+            bar.style.width = newWidth + '%';
+
+            // Update color and text based on capacity
+            if(newWidth < 40) {
+                bar.className = "h-full bg-mati-leaf transition-all duration-1000";
+                text.innerText = "Quiet";
+                text.className = "font-medium";
+            } else if (newWidth < 75) {
+                bar.className = "h-full bg-[#E5B25D] transition-all duration-1000";
+                text.innerText = "Moderate";
+                text.className = "font-medium text-[#E5B25D]";
+            } else {
+                bar.className = "h-full bg-mati-terra transition-all duration-1000";
+                text.innerText = "Busy";
+                text.className = "font-medium text-mati-terra";
+            }
+
+        }, 4000);
+
+        // 5. Lead Form Submission (Toast)
+        document.getElementById('invite-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Processing...';
+            
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = originalText;
+                
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-[150%]');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-[150%]');
+                }, 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
